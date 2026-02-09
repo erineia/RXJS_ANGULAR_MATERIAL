@@ -1,32 +1,27 @@
-import { from, Observable, Subscriber } from "rxjs";
-import { filter, map } from "rxjs/operators";
+import { fromEvent } from "rxjs";
+import { map, filter, delay } from "rxjs/operators";
 
-let number = [1, 5, 10, 15, 20, 25, 30];
+interface mouseTrack {
+  x: number;
+  y: number;
+}
 
-let souce = new Observable((Subscriber) => {
-  let index = 0;
-  let produtoValue = () => {
-    Subscriber.next(number[index++]);
-    if (index < number.length) {
-      setTimeout(produtoValue, 500);
-    } else {
-      Subscriber.complete();
-    }
-  };
-  produtoValue();
-});
+let circle = document.getElementById("circle");
+let souce = fromEvent(document, "mousemove").pipe(
+    map((e: MouseEvent) => {
+        return { x: e.clientX, y: e.clientY };
+    }),
+    filter((value: mouseTrack) => value.x < 500),
+)
 
-souce.pipe(map((n: number) => n * 2)).subscribe({
-  next: (x: number) => {
-    console.log(x);
-  },
+function onNext(value: mouseTrack) {
+    console.log(value);
+    circle.style.left = `${value.x}px`; 
+    circle.style.top = `${value.y}px`
+}
+
+souce.subscribe({
+  next: (value: mouseTrack) =>onNext(value),
   error: (e: Error) => console.log(e),
-  complete: () => console.log("Complete"),
-});
-souce.pipe(filter((n: number) => n > 4)).subscribe({
-  next: (x: number) => {
-    console.log(`filter: ${x}`);
-  },
-  error: (e: Error) => console.log(e),
-  complete: () => console.log("Complete"),
+  complete: () => console.log(),
 });
