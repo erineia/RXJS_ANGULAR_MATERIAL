@@ -1,0 +1,47 @@
+# Dependências
+node_modules/
+
+# Builds / distribuição
+dist/
+build/
+out/
+tmp/
+temp/
+
+# Artefatos de build TypeScript
+*.tsbuildinfo
+
+# Angular / cache
+.angular/
+.angular/cache/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Cache de ferramentas / bundlers
+.cache/
+.webpack/
+webpack-stats.json
+
+# Testes / cobertura
+coverage/
+.junit/
